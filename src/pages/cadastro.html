@@ -3,33 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="cadastro" content="cadastro de usuario">
-    <meta name="juliaKarol" content="VaiNaFe">
-    <meta name="keywords" content="cadastro, usuario, senamora,relacioamento, namoro, amor, relacionamento amoroso">
+    <meta name="description" content="Cadastro de usuário na plataforma Senamora">
+    <meta name="author" content="Julia Karol - VaiNaFe">
+    <meta name="keywords" content="cadastro, usuario, senamora, relacionamento, namoro, amor, relacionamento amoroso">
 
-
-    <title>Senamora-Cadastro</title>
+    <title>Senamora - Cadastro</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1> Cadastrar-se </h1>
-    <p>Preencha os campos abaixo para criar sua conta.</p>
-    
-    <form action="/cadastrar" method="post"></form>
-    <div class="input-nome">
-        <label for="nome">Nome:</label>
-        <input type="text" id="nome" name="informe seu nome" required>
-    </div>
+    <main class="cadastro-container">
+        <h1>Cadastrar-se</h1>
+        <p>Preencha os campos abaixo para criar sua conta.</p>
 
-    <div class="input-email">
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="informe seu email" required>
-    </div>
+        <form action="/cadastrar" method="post" id="form-cadastro">
+            <div class="input-nome">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" placeholder="Informe seu nome" required>
+            </div>
 
-    <div class="input-senha">
-        <label for="senha">Senha:</label>
-        <input type="password" id="senha" name="informe sua senha" required>
-    </div>
+            <div class="input-email">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Informe seu email" required>
+            </div>
 
+            <div class="input-senha">
+                <label for="senha">Senha:</label>
+                <input type="password" id="senha" name="senha" placeholder="Informe sua senha" minlength="6" required>
+            </div>
+
+            <div class="input-confirmar-senha">
+                <label for="confirmar-senha">Confirmar Senha:</label>
+                <input type="password" id="confirmar-senha" name="confirmar_senha" placeholder="Repita sua senha" minlength="6" required>
+            </div>
+
+            <div class="termos-container">
+                <p>
+                    <a href="#" id="abrir-termos">Termos de política e privacidade</a>
+                </p>
+
+                <div class="opcoes-termos">
+                    <div class="opcao">
+                        <input type="radio" id="aceito" name="termos" value="aceito" required>
+                        <label for="aceito">Li e aceito</label>
+                    </div>
+
+                    <div class="opcao">
+                        <input type="radio" id="discordo" name="termos" value="discordo">
+                        <label for="discordo">Li e discordo</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit">Criar Conta</button>
+        </form>
+    </main>
+
+   
+    <dialog id="modal-termos">
+        <h2>Termos de Política e Privacidade - Senamora</h2>
+        
+        <div class="conteudo-termos">
+            <h3>1. Coleta e Uso de Dados</h3>
+            <p>Insira aqui o texto completo das políticas de privacidade e termos de uso do Senamora.</p>
+        </div>
+
+        <button type="button" id="fechar-termos">Fechar</button>
+    </dialog>
+
+    <script src="cadastro.js"></script>
 </body>
 </html>
